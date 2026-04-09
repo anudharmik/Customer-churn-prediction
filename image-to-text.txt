@@ -1,0 +1,22 @@
+
+
+UI
+• Landing Dashboard
+•Total customers
+• churn rate (%)
+•Active vs churned users (Pie chart Revenue lost are to churn)
+•Monthly churn Trend (line graph)
+
+Add filters
+• Age group
+• subscription type
+• Region
+
+form 
+•user enter details
+•Probability Score
+
+Risk segmentation panel
+•green - low risk
+•yellow-medium risks
+•Red-high risk

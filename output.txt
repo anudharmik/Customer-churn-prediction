@@ -1,0 +1,119 @@
+﻿e
+CUSTOMER CHURN PREDICTION
+A Complete Industry-Standard Mini Project
+Subject: Data Science Programming
+Level: Beginner  |  Type: Guided First Project
+Phase 1
+Data Prep
+Phase 2
+EDA
+Phase 3
+Modeling
+Phase 4
+Evaluation
+1. Project Overview
+Welcome to your first Data Science project! This guide walks you through building a Customer Churn Prediction system ù one of the most common and impactful real-world applications of machine learning. Every concept is explained in plain language as you go.
+What is Customer Churn?
+Churn means a customer stops using a product or service (cancels subscription, switches to competitor, goes inactive).
+Example: A telecom company wants to know ù which customers are likely to leave next month?
+If the model predicts churn early, the company can offer discounts or special deals to retain the customer.
+Even a 5% improvement in retention can increase profits by 25û95% (Harvard Business Review).
+1.1  Why This Project?
+This project is ideal for beginners because:
+The problem is easy to understand without domain expertise
+The dataset is tabular (rows and columns ù like Excel), which is the most common data format
+It covers the full Data Science lifecycle from raw data to a working model
+It uses tools and techniques that every data scientist uses daily
+It is asked frequently in data science interviews and internship assessments
+1.2  Tools & Technologies
+Tool / Library
+Purpose
+Python 3.9+
+Core programming language
+Pandas
+Data loading, cleaning, manipulation
+NumPy
+Numerical operations
+Matplotlib & Seaborn
+Data visualization / charts
+Scikit-learn (sklearn)
+Machine learning models, preprocessing, evaluation
+Imbalanced-learn (imblearn)
+Handle imbalanced class problem (SMOTE)
+Jupyter Notebook
+Write and run code interactively with notes
+Git / GitHub
+Version control ù save and share your work
+2. Project Objectives
+The objectives are what your project must achieve. Always write these before starting ù it keeps your work focused and gives your evaluator a clear understanding of your intent.
+Primary Objective
+Build a machine learning model that can predict whether a given customer will churn (leave) or stay, based on their historical usage and demographic data.
+2.1  Specific Objectives
+Understand the data ù Explore the dataset to identify patterns, missing values, and distributions.
+Preprocess the data ù Clean the data, handle missing values, encode categorical variables, and scale features.
+Perform Exploratory Data Analysis (EDA) ù Visualize relationships between features and churn to extract insights.
+Engineer meaningful features ù Create or transform features that improve model performance.
+Build and compare multiple machine learning models ù Train at least 3 models and compare their results.
+Handle class imbalance ù Apply SMOTE or class-weight techniques since churn datasets are usually imbalanced.
+Evaluate models rigorously ù Use metrics beyond accuracy: Precision, Recall, F1-Score, ROC-AUC.
+Select and tune the best model ù Use hyperparameter tuning (GridSearchCV) to optimize performance.
+Interpret model decisions ù Use feature importance to explain which factors drive churn.
+Document findings ù Write clear comments, a README, and a summary of conclusions.
+2.2  Learning Outcomes
+By completing this project, you will be able to:
+Load, clean, and explore real-world tabular data using Pandas
+Create professional visualizations using Matplotlib and Seaborn
+Apply the standard ML pipeline: split data, fit model, predict, evaluate
+Understand the difference between model accuracy and model usefulness
+Explain why class imbalance matters and how to fix it
+Read and interpret a confusion matrix and classification report
+Talk confidently about your project in interviews
+3. Dataset
+For a beginner project, we will use the IBM Telco Customer Churn Dataset ù freely available on Kaggle and widely used in industry tutorials.
+Dataset Details
+Source: Kaggle ù 'Telco Customer Churn' by IBM
+Link: https://www.kaggle.com/datasets/blastchar/telco-customer-churn
+Size: 7,043 rows ╫ 21 columns
+Target Variable: 'Churn' ù Yes (customer left) or No (customer stayed)
+Format: CSV file ù easy to load with pandas.read_csv()
+3.1  Feature Description
+Feature Name
+Description
+customerID
+Unique customer identifier (drop before training)
+gender
+Male or Female
+SeniorCitizen
+Whether customer is a senior citizen (1 = Yes, 0 = No)
+Partner
+Whether the customer has a partner (Yes/No)
+Dependents
+Whether the customer has dependents (Yes/No)
+tenure
+Number of months with the company
+PhoneService
+Whether they have a phone service (Yes/No)
+MultipleLines
+Whether they have multiple phone lines
+InternetService
+Type of internet: DSL, Fiber optic, No
+OnlineSecurity
+Whether they have online security add-on
+TechSupport
+Whether they have tech support add-on
+Contract
+Contract type: Month-to-month, One year, Two year
+PaperlessBilling
+Whether they use paperless billing
+PaymentMethod
+Payment type: Electronic check, Credit card, etc.
+MonthlyCharges
+Amount charged monthly (in dollars)
+TotalCharges
+Total amount charged (in dollars)
+Churn
+TARGET ù Did the customer churn? Yes / No
+4. Project Folder Structure
+Organizing your project like a professional is just as important as writing good code. Here is the recommended folder structure:
+customer_churn_prediction/
+Error reading docx: 'charmap' codec can't encode character '\u2502' in position 0: character maps to <undefined>

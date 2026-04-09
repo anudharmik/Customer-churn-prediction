@@ -1,0 +1,532 @@
+e
+CUSTOMER CHURN PREDICTION
+A Complete Industry-Standard Mini Project
+Subject: Data Science Programming
+Level: Beginner  |  Type: Guided First Project
+Phase 1
+Data Prep
+Phase 2
+EDA
+Phase 3
+Modeling
+Phase 4
+Evaluation
+1. Project Overview
+Welcome to your first Data Science project! This guide walks you through building a Customer Churn Prediction system — one of the most common and impactful real-world applications of machine learning. Every concept is explained in plain language as you go.
+What is Customer Churn?
+Churn means a customer stops using a product or service (cancels subscription, switches to competitor, goes inactive).
+Example: A telecom company wants to know — which customers are likely to leave next month?
+If the model predicts churn early, the company can offer discounts or special deals to retain the customer.
+Even a 5% improvement in retention can increase profits by 25–95% (Harvard Business Review).
+1.1  Why This Project?
+This project is ideal for beginners because:
+The problem is easy to understand without domain expertise
+The dataset is tabular (rows and columns — like Excel), which is the most common data format
+It covers the full Data Science lifecycle from raw data to a working model
+It uses tools and techniques that every data scientist uses daily
+It is asked frequently in data science interviews and internship assessments
+1.2  Tools & Technologies
+Tool / Library
+Purpose
+Python 3.9+
+Core programming language
+Pandas
+Data loading, cleaning, manipulation
+NumPy
+Numerical operations
+Matplotlib & Seaborn
+Data visualization / charts
+Scikit-learn (sklearn)
+Machine learning models, preprocessing, evaluation
+Imbalanced-learn (imblearn)
+Handle imbalanced class problem (SMOTE)
+Jupyter Notebook
+Write and run code interactively with notes
+Git / GitHub
+Version control — save and share your work
+2. Project Objectives
+The objectives are what your project must achieve. Always write these before starting — it keeps your work focused and gives your evaluator a clear understanding of your intent.
+Primary Objective
+Build a machine learning model that can predict whether a given customer will churn (leave) or stay, based on their historical usage and demographic data.
+2.1  Specific Objectives
+Understand the data — Explore the dataset to identify patterns, missing values, and distributions.
+Preprocess the data — Clean the data, handle missing values, encode categorical variables, and scale features.
+Perform Exploratory Data Analysis (EDA) — Visualize relationships between features and churn to extract insights.
+Engineer meaningful features — Create or transform features that improve model performance.
+Build and compare multiple machine learning models — Train at least 3 models and compare their results.
+Handle class imbalance — Apply SMOTE or class-weight techniques since churn datasets are usually imbalanced.
+Evaluate models rigorously — Use metrics beyond accuracy: Precision, Recall, F1-Score, ROC-AUC.
+Select and tune the best model — Use hyperparameter tuning (GridSearchCV) to optimize performance.
+Interpret model decisions — Use feature importance to explain which factors drive churn.
+Document findings — Write clear comments, a README, and a summary of conclusions.
+2.2  Learning Outcomes
+By completing this project, you will be able to:
+Load, clean, and explore real-world tabular data using Pandas
+Create professional visualizations using Matplotlib and Seaborn
+Apply the standard ML pipeline: split data, fit model, predict, evaluate
+Understand the difference between model accuracy and model usefulness
+Explain why class imbalance matters and how to fix it
+Read and interpret a confusion matrix and classification report
+Talk confidently about your project in interviews
+3. Dataset
+For a beginner project, we will use the IBM Telco Customer Churn Dataset — freely available on Kaggle and widely used in industry tutorials.
+Dataset Details
+Source: Kaggle — 'Telco Customer Churn' by IBM
+Link: https://www.kaggle.com/datasets/blastchar/telco-customer-churn
+Size: 7,043 rows × 21 columns
+Target Variable: 'Churn' — Yes (customer left) or No (customer stayed)
+Format: CSV file — easy to load with pandas.read_csv()
+3.1  Feature Description
+Feature Name
+Description
+customerID
+Unique customer identifier (drop before training)
+gender
+Male or Female
+SeniorCitizen
+Whether customer is a senior citizen (1 = Yes, 0 = No)
+Partner
+Whether the customer has a partner (Yes/No)
+Dependents
+Whether the customer has dependents (Yes/No)
+tenure
+Number of months with the company
+PhoneService
+Whether they have a phone service (Yes/No)
+MultipleLines
+Whether they have multiple phone lines
+InternetService
+Type of internet: DSL, Fiber optic, No
+OnlineSecurity
+Whether they have online security add-on
+TechSupport
+Whether they have tech support add-on
+Contract
+Contract type: Month-to-month, One year, Two year
+PaperlessBilling
+Whether they use paperless billing
+PaymentMethod
+Payment type: Electronic check, Credit card, etc.
+MonthlyCharges
+Amount charged monthly (in dollars)
+TotalCharges
+Total amount charged (in dollars)
+Churn
+TARGET — Did the customer churn? Yes / No
+4. Project Folder Structure
+Organizing your project like a professional is just as important as writing good code. Here is the recommended folder structure:
+customer_churn_prediction/
+│
+├── data/
+│   ├── raw/                   ← Original downloaded CSV (never modify this)
+│   └── processed/             ← Cleaned data saved after preprocessing
+│
+├── notebooks/
+│   ├── 01_EDA.ipynb           ← Exploratory Data Analysis
+│   ├── 02_Preprocessing.ipynb ← Data cleaning & feature engineering
+│   ├── 03_Modeling.ipynb      ← Model training & comparison
+│   └── 04_Evaluation.ipynb    ← Final evaluation & interpretation
+│
+├── src/
+│   ├── preprocess.py          ← Reusable preprocessing functions
+│   └── model_utils.py         ← Helper functions for modeling
+│
+├── outputs/
+│   ├── figures/               ← Saved charts and visualizations
+│   └── models/                ← Saved trained models (.pkl files)
+│
+├── requirements.txt           ← List of Python libraries needed
+└── README.md                  ← Project description and instructions
+Pro Tip: Use Git to track your project. Run 'git init' in the project folder and commit your work after each phase.
+5. Full Project Workflow
+The workflow is divided into 6 phases. Each phase builds on the previous one. Do not skip phases — each teaches an essential skill.
+PHASE 1
+Environment Setup & Data Loading
+Set up your tools and load the dataset for the first time.
+Step 1.1 — Install Required Libraries
+# Run this in your terminal (command prompt / Anaconda prompt)
+pip install pandas numpy matplotlib seaborn scikit-learn imbalanced-learn jupyter
+Step 1.2 — Load the Dataset
+import pandas as pd
+import numpy as np
+# Load the raw data
+df = pd.read_csv('data/raw/WA_Fn-UseC_-Telco-Customer-Churn.csv')
+# First look at the data
+print(df.shape)          # How many rows and columns?
+print(df.head())         # First 5 rows
+print(df.info())         # Data types and non-null counts
+print(df.describe())     # Statistics for numeric columns
+What to look for:
+Does each column have the data type you expect? (numeric vs text?)
+Are there any columns with very few non-null values? (potential missing data)
+How many rows of 'Yes' vs 'No' in the Churn column? (class balance)
+PHASE 2
+Exploratory Data Analysis (EDA)
+Understand your data visually and statistically before touching the model.
+EDA is where real data scientists spend 40–60% of their time. Do not rush this phase. The insights you find here directly inform your modeling decisions.
+Step 2.1 — Check Target Variable Distribution
+import matplotlib.pyplot as plt
+import seaborn as sns
+# How many customers churned vs. stayed?
+print(df['Churn'].value_counts())
+print(df['Churn'].value_counts(normalize=True) * 100)  # percentage
+# Visualize
+sns.countplot(x='Churn', data=df, palette='Set2')
+plt.title('Churn Distribution')
+plt.savefig('outputs/figures/churn_distribution.png', dpi=150, bbox_inches='tight')
+plt.show()
+Step 2.2 — Explore Numeric Features
+# Distribution of tenure, MonthlyCharges, TotalCharges by churn
+numeric_features = ['tenure', 'MonthlyCharges', 'TotalCharges']
+fig, axes = plt.subplots(1, 3, figsize=(15, 4))
+for i, col in enumerate(numeric_features):
+    sns.histplot(data=df, x=col, hue='Churn', kde=True, ax=axes[i], palette='Set2')
+    axes[i].set_title(f'Distribution of {col}')
+plt.tight_layout()
+plt.savefig('outputs/figures/numeric_distributions.png', dpi=150, bbox_inches='tight')
+plt.show()
+Step 2.3 — Explore Categorical Features
+# Churn rate by contract type (key business insight)
+contract_churn = df.groupby('Contract')['Churn'].value_counts(normalize=True).unstack()
+contract_churn.plot(kind='bar', stacked=True, colormap='Set2', figsize=(8, 5))
+plt.title('Churn Rate by Contract Type')
+plt.ylabel('Proportion')
+plt.xticks(rotation=0)
+plt.savefig('outputs/figures/contract_churn.png', dpi=150, bbox_inches='tight')
+plt.show()
+Step 2.4 — Correlation Heatmap
+# Convert Churn to numeric first for correlation
+df_temp = df.copy()
+df_temp['Churn'] = df_temp['Churn'].map({'Yes': 1, 'No': 0})
+# Correlation heatmap for numeric columns
+corr_matrix = df_temp[['tenure', 'MonthlyCharges', 'TotalCharges', 'Churn']].corr()
+plt.figure(figsize=(8, 6))
+sns.heatmap(corr_matrix, annot=True, cmap='coolwarm', fmt='.2f', linewidths=0.5)
+plt.title('Correlation Heatmap')
+plt.savefig('outputs/figures/correlation_heatmap.png', dpi=150, bbox_inches='tight')
+plt.show()
+Key EDA Insights to Write Down
+→ What % of customers churned? (Expect ~26% — this is the class imbalance problem)
+→ Do month-to-month contract customers churn more than 2-year contract customers?
+→ Do customers with high MonthlyCharges and short tenure churn more?
+→ Are there any features that seem to have almost no relationship with Churn?
+PHASE 3
+Data Preprocessing
+Clean and transform the data so machine learning models can understand it.
+Machine learning models only understand numbers. This phase converts your raw messy data into clean numerical format.
+Step 3.1 — Fix TotalCharges Data Type
+# TotalCharges should be numeric but might be stored as text — a common data quality issue
+df['TotalCharges'] = pd.to_numeric(df['TotalCharges'], errors='coerce')
+# Check how many nulls were created
+print('Missing TotalCharges:', df['TotalCharges'].isnull().sum())
+# Fill or drop these missing values
+df['TotalCharges'].fillna(df['TotalCharges'].median(), inplace=True)
+Step 3.2 — Drop Irrelevant Columns
+# customerID is just an identifier — it carries no predictive signal
+df.drop(columns=['customerID'], inplace=True)
+Step 3.3 — Encode the Target Variable
+# Convert 'Yes'/'No' to 1/0
+df['Churn'] = df['Churn'].map({'Yes': 1, 'No': 0})
+print(df['Churn'].value_counts())
+Step 3.4 — Encode Categorical Features
+# Identify binary columns (Yes/No) and multi-class columns
+binary_cols = ['gender', 'Partner', 'Dependents', 'PhoneService',
+               'PaperlessBilling', 'MultipleLines', 'OnlineSecurity',
+               'OnlineBackup', 'DeviceProtection', 'TechSupport',
+               'StreamingTV', 'StreamingMovies']
+# Label encode binary columns
+from sklearn.preprocessing import LabelEncoder
+le = LabelEncoder()
+for col in binary_cols:
+    df[col] = le.fit_transform(df[col].astype(str))
+# One-Hot Encode multi-class columns
+df = pd.get_dummies(df, columns=['InternetService', 'Contract', 'PaymentMethod'],
+                    drop_first=True)
+print('Shape after encoding:', df.shape)
+Step 3.5 — Feature Scaling
+from sklearn.preprocessing import StandardScaler
+from sklearn.model_selection import train_test_split
+# Separate features and target
+X = df.drop('Churn', axis=1)
+y = df['Churn']
+# Split into train and test (80% train, 20% test)
+# stratify=y ensures same churn ratio in both splits
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42, stratify=y)
+# Scale numeric features (fit ONLY on train data to prevent data leakage)
+scaler = StandardScaler()
+num_cols = ['tenure', 'MonthlyCharges', 'TotalCharges']
+X_train[num_cols] = scaler.fit_transform(X_train[num_cols])
+X_test[num_cols] = scaler.transform(X_test[num_cols])   # only transform, not fit
+Critical Concept: Data Leakage
+NEVER fit your scaler (or any preprocessing step) on the test data.
+Fit on training data only, then apply (transform) to test data.
+Fitting on test data 'leaks' future information into your model — making it look better than it really is.
+This is one of the most common mistakes made by beginners.
+PHASE 4
+Handle Class Imbalance
+Fix the skewed dataset where 'No Churn' greatly outnumbers 'Churn'.
+Our dataset has ~74% No-Churn and ~26% Churn. If we train a model on this raw data, it will learn to always predict 'No Churn' and still be 74% accurate — but completely useless!
+Step 4.1 — Apply SMOTE (Oversampling)
+from imblearn.over_sampling import SMOTE
+# SMOTE creates synthetic examples of the minority class (Churn=1)
+# Apply ONLY on training data — never on test data
+smote = SMOTE(random_state=42)
+X_train_resampled, y_train_resampled = smote.fit_resample(X_train, y_train)
+print('Before SMOTE:', y_train.value_counts().to_dict())
+print('After SMOTE: ', pd.Series(y_train_resampled).value_counts().to_dict())
+PHASE 5
+Model Building & Comparison
+Train multiple models and identify the best performer.
+Industry practice is to always compare multiple models before selecting the final one. We will train 4 models and compare them systematically.
+Step 5.1 — Train Multiple Models
+from sklearn.linear_model import LogisticRegression
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.ensemble import RandomForestClassifier, GradientBoostingClassifier
+from sklearn.metrics import classification_report, roc_auc_score
+# Dictionary of models to compare
+models = {
+    'Logistic Regression':   LogisticRegression(max_iter=1000, random_state=42),
+    'Decision Tree':         DecisionTreeClassifier(random_state=42),
+    'Random Forest':         RandomForestClassifier(n_estimators=100, random_state=42),
+    'Gradient Boosting':     GradientBoostingClassifier(n_estimators=100, random_state=42),
+}
+results = {}
+for name, model in models.items():
+    model.fit(X_train_resampled, y_train_resampled)   # train
+    y_pred = model.predict(X_test)                    # predict
+    y_prob = model.predict_proba(X_test)[:, 1]        # probabilities for AUC
+    roc = roc_auc_score(y_test, y_prob)
+    results[name] = {'model': model, 'roc_auc': roc, 'y_pred': y_pred}
+    print(f'\n=== {name} ===')
+    print(classification_report(y_test, y_pred))
+    print(f'ROC-AUC: {roc:.4f}')
+Step 5.2 — Plot ROC Curves
+from sklearn.metrics import roc_curve, auc
+plt.figure(figsize=(9, 6))
+for name, res in results.items():
+    proba = res['model'].predict_proba(X_test)[:, 1]
+    fpr, tpr, _ = roc_curve(y_test, proba)
+    plt.plot(fpr, tpr, label=f"{name} (AUC={res['roc_auc']:.3f})")
+plt.plot([0, 1], [0, 1], 'k--', label='Random Classifier')
+plt.xlabel('False Positive Rate')
+plt.ylabel('True Positive Rate (Recall)')
+plt.title('ROC Curves — Model Comparison')
+plt.legend(loc='lower right')
+plt.savefig('outputs/figures/roc_curves.png', dpi=150, bbox_inches='tight')
+plt.show()
+PHASE 6
+Hyperparameter Tuning & Final Evaluation
+Optimize your best model and produce the final results.
+Step 6.1 — Hyperparameter Tuning with GridSearchCV
+from sklearn.model_selection import GridSearchCV
+# Tune Random Forest (or whichever model performed best)
+param_grid = {
+    'n_estimators': [100, 200],
+    'max_depth': [None, 10, 20],
+    'min_samples_split': [2, 5],
+    'min_samples_leaf': [1, 2]
+}
+grid_search = GridSearchCV(
+    RandomForestClassifier(random_state=42),
+    param_grid,
+    cv=5,                   # 5-fold cross-validation
+    scoring='roc_auc',      # optimize for ROC-AUC
+    n_jobs=-1,              # use all CPU cores
+    verbose=1
+)
+grid_search.fit(X_train_resampled, y_train_resampled)
+print('Best Parameters:', grid_search.best_params_)
+print('Best CV Score:', grid_search.best_score_)
+Step 6.2 — Final Model Evaluation
+from sklearn.metrics import confusion_matrix, ConfusionMatrixDisplay
+best_model = grid_search.best_estimator_
+y_pred_final = best_model.predict(X_test)
+y_prob_final = best_model.predict_proba(X_test)[:, 1]
+# Confusion Matrix
+cm = confusion_matrix(y_test, y_pred_final)
+disp = ConfusionMatrixDisplay(confusion_matrix=cm, display_labels=['No Churn', 'Churn'])
+disp.plot(cmap='Blues')
+plt.title('Confusion Matrix — Final Model')
+plt.savefig('outputs/figures/confusion_matrix.png', dpi=150, bbox_inches='tight')
+plt.show()
+# Final Report
+print(classification_report(y_test, y_pred_final, target_names=['No Churn', 'Churn']))
+print(f'Final ROC-AUC: {roc_auc_score(y_test, y_prob_final):.4f}')
+Step 6.3 — Feature Importance
+# Which features matter most for predicting churn?
+feat_importance = pd.Series(
+    best_model.feature_importances_,
+    index=X_train.columns
+).sort_values(ascending=False).head(10)
+plt.figure(figsize=(10, 6))
+feat_importance.plot(kind='barh', color='steelblue')
+plt.title('Top 10 Features Driving Customer Churn')
+plt.xlabel('Feature Importance Score')
+plt.gca().invert_yaxis()
+plt.savefig('outputs/figures/feature_importance.png', dpi=150, bbox_inches='tight')
+plt.show()
+Step 6.4 — Save the Final Model
+import joblib
+# Save the trained model for future use
+joblib.dump(best_model, 'outputs/models/churn_model_final.pkl')
+joblib.dump(scaler, 'outputs/models/scaler.pkl')
+print('Model and scaler saved successfully!')
+6. Understanding Evaluation Metrics
+This is the section most beginners skip — but it is critical. Accuracy alone is NOT enough for imbalanced classification problems like churn prediction.
+Metric
+What It Means & Why It Matters
+Accuracy
+% of all predictions that are correct. Misleading for imbalanced data — a model predicting 'No Churn' always gets 74% accuracy but catches zero churners.
+Precision
+Of all customers predicted to churn, what % actually churned? High precision = fewer false alarms (you don't waste retention budget on loyal customers).
+Recall (Sensitivity)
+Of all customers who actually churned, what % did the model catch? High recall = you identify more real churners before they leave.
+F1-Score
+Harmonic mean of Precision and Recall. The most useful single metric for imbalanced problems. Range: 0 (worst) to 1 (best).
+ROC-AUC
+Area Under the ROC Curve. Measures model's ability to distinguish between classes. 0.5 = random, 1.0 = perfect. Aim for > 0.80.
+Confusion Matrix
+A 2×2 table showing True Positives, True Negatives, False Positives, False Negatives. Essential for understanding what kind of errors your model makes.
+Target Benchmark for This Project
+Precision (Churn class): > 0.65
+Recall (Churn class):    > 0.70   ← catching real churners is the priority
+F1-Score (Churn class):  > 0.68
+ROC-AUC:                 > 0.82
+These are realistic targets for this dataset. Beating them is a bonus.
+7. Project Deliverables
+These are the files and items you must submit or present at the end of the project. Think of it as your final checklist.
+☐
+Organized project folder with the recommended structure (Section 4)
+☐
+4 Jupyter Notebooks: EDA, Preprocessing, Modeling, Evaluation — each well-commented
+☐
+At least 5 saved visualizations in outputs/figures/
+☐
+Final trained model saved as a .pkl file in outputs/models/
+☐
+requirements.txt file listing all Python libraries used
+☐
+README.md file explaining: what the project is, how to run it, key findings
+☐
+Model comparison table showing at least 4 models with their metrics
+☐
+Feature importance chart showing top 10 churn predictors
+☐
+Confusion matrix for the final model
+☐
+Brief written analysis (minimum 200 words) summarizing insights and business implications
+8. Common Beginner Mistakes to Avoid
+Mistake
+How to Avoid It
+Fitting scaler on test data (data leakage)
+Always use scaler.fit_transform() on train, scaler.transform() on test — never fit_transform() on test
+Using accuracy as the only metric on imbalanced data
+Always report Precision, Recall, F1-Score, and ROC-AUC in addition to accuracy
+Applying SMOTE to the entire dataset before splitting
+Split first → then apply SMOTE only to the training set
+Not setting random_state in train_test_split and models
+Always set random_state=42 (or any number) for reproducibility
+Ignoring the EDA phase and jumping to modeling
+EDA is where you earn your insights. Spend at least 30% of project time here
+Not saving the trained model and scaler
+Always save using joblib.dump() — you'll need them for deployment or demo
+Writing code without any comments
+Comment every major step — your future self and evaluator will thank you
+Not checking for missing values after pd.to_numeric()
+TotalCharges coerces non-numeric to NaN — always check with df.isnull().sum()
+9. Bonus Extensions (Optional — Go Beyond)
+If you complete the core project and want to push further, these extensions will make your project stand out significantly:
+Bonus 1: SHAP Values — Advanced Model Explainability
+SHAP (SHapley Additive exPlanations) explains individual predictions.
+pip install shap
+import shap
+explainer = shap.TreeExplainer(best_model)
+shap_values = explainer.shap_values(X_test)
+shap.summary_plot(shap_values[1], X_test)
+This shows EXACTLY why the model predicted churn for each customer.
+Bonus 2: Build a Simple Prediction Interface with Streamlit
+Streamlit lets you build a web app in Python with 10 lines of code.
+pip install streamlit
+Create app.py that loads your saved model and scaler,
+takes user inputs (tenure, monthly charges, contract type, etc.),
+and displays the churn prediction probability.
+Run with: streamlit run app.py
+Bonus 3: Try XGBoost or LightGBM
+pip install xgboost lightgbm
+These gradient boosting libraries often outperform sklearn's GradientBoostingClassifier.
+XGBoost and LightGBM are the most used models in real-world ML competitions and production.
+Add them to your models dictionary and compare the results.
+10. Self-Assessment Rubric
+Use this rubric to assess your own work before submitting. Ask yourself: does my project meet each criterion?
+Criterion
+Basic (6/10)
+Good (8/10)
+Excellent (10/10)
+EDA & Visualizations
+2+ basic charts
+5+ charts, labeled
+5+ charts + written insights
+Data Preprocessing
+Basic encode/scale
++ handle missing values
++ document each decision
+Model Comparison
+1–2 models trained
+3–4 models compared
+4 models + ROC curves
+Evaluation Metrics
+Only accuracy reported
+Precision, Recall, F1
++ Confusion matrix + AUC
+Class Imbalance Handling
+Not addressed
+SMOTE applied
+SMOTE + results compared
+Code Quality
+Working but unorganized
+Commented code
+Modular + clean + README
+Hyperparameter Tuning
+Not done
+GridSearchCV applied
++ CV score reported
+Feature Importance
+Not done
+Chart shown
+Chart + written interpretation
+11. Quick Reference Cheat Sheet
+Task
+Code / Command
+Load CSV
+pd.read_csv('file.csv')
+Check missing values
+df.isnull().sum()
+Drop column
+df.drop(columns=['col'], inplace=True)
+Label Encode
+LabelEncoder().fit_transform(df['col'])
+One-Hot Encode
+pd.get_dummies(df, columns=['col'], drop_first=True)
+Scale features
+StandardScaler().fit_transform(X_train)
+Train/Test Split
+train_test_split(X, y, test_size=0.2, stratify=y, random_state=42)
+Apply SMOTE
+SMOTE(random_state=42).fit_resample(X_train, y_train)
+Train a model
+model.fit(X_train, y_train)
+Predict
+model.predict(X_test)
+Classification report
+classification_report(y_test, y_pred)
+ROC-AUC score
+roc_auc_score(y_test, model.predict_proba(X_test)[:,1])
+GridSearchCV
+GridSearchCV(model, param_grid, cv=5, scoring='roc_auc')
+Save model
+joblib.dump(model, 'model.pkl')
+Load model
+joblib.load('model.pkl')
+You have everything you need. Start with Phase 1 and build one step at a time.
+Good luck — and remember: every expert was once a beginner.
